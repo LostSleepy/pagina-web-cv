@@ -194,7 +194,6 @@
   /* ── Proyectos ───────────────────────────────────────────────────────── */
   function renderProjects(container) {
     if (!container || !CV.projects) return;
-    const dirLabel = (CV.labels && CV.labels.projectsDir) || '~/proyectos/';
     const techLabel = (CV.labels && CV.labels.techLabel) || 'Tecnologías';
     CV.projects.forEach((project) => {
       const card = el('article', 'project-card');
@@ -215,8 +214,14 @@
           icon('external') + '</a>';
       }
 
+      const bannerSrc = /^https?:/.test(project.banner)
+        ? project.banner
+        : 'https://' + project.banner + '/';
+
       card.innerHTML =
-        '<div class="banner" aria-hidden="true"><span class="banner__path">' + dirLabel + project.banner + '</span></div>' +
+        '<div class="banner">' +
+        '<iframe class="banner__frame" src="' + bannerSrc + '" title="' + project.name + '" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>' +
+        '</div>' +
         '<div class="project-details">' +
         '<div class="project-header-row">' +
         '<h3 class="project-name">' + project.name + badge + '</h3>' +
@@ -230,6 +235,25 @@
         '</div>';
       container.appendChild(card);
     });
+  }
+
+  /* ── Proyectos: escalar el iframe como en un monitor ────────────────── */
+  function initBannerFrames() {
+    const frames = document.querySelectorAll('.banner__frame');
+    if (!frames.length) return;
+    const VIEW_W = 1280;
+    const VIEW_H = 720;
+    const fit = () => {
+      frames.forEach((frame) => {
+        const box = frame.parentElement;
+        if (!box) return;
+        const rect = box.getBoundingClientRect();
+        const scale = Math.max(rect.width / VIEW_W, rect.height / VIEW_H);
+        frame.style.transform = 'scale(' + scale + ')';
+      });
+    };
+    fit();
+    window.addEventListener('resize', fit, { passive: true });
   }
 
   /* ── Proyectos: enlace al Lab ───────────────────────────────────────── */
@@ -602,6 +626,7 @@
     renderExperience(qs('[data-render="experience"]'));
     renderEducation(qs('[data-render="education"]'));
     renderProjects(qs('[data-render="projects"]'));
+    initBannerFrames();
     renderLabLink(qs('[data-render="lab-link"]'));
     renderSkillsMarquee(qs('[data-render="skills-marquee"]'));
     renderLanguages(qs('[data-render="languages"]'));

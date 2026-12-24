@@ -1130,13 +1130,30 @@ section {
   filter: grayscale(0);
   border-color: var(--border-hover);
 }
-.banner__path {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-secondary);
-  padding: 0 10px;
-  text-align: center;
-  word-break: break-all;
+.banner__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  border: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: top left;
+  transform: scale(0.234);
+}
+.banner__frame,
+.banner__frame * {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+.banner__frame::-webkit-scrollbar,
+.banner__frame *::-webkit-scrollbar {
+  display: none;
 }
 
 .project-details {

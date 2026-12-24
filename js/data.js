@@ -216,13 +216,13 @@ window.CV = {
   // Proyectos destacados (página Home)
   projects: [
     {
-      id: 'web-cv',
-      name: 'Personal Web-CV',
-      banner: 'lostsleepy.github.io/pagina-web-cv',
-      desc: 'Sitio web de currículum personal publicado en GitHub Pages, que demuestra capacidades de publicación y documentación técnica, con un diseño optimizado mediante herramientas de IA.',
-      tech: ['HTML', 'CSS', 'GitHub Pages', 'IA'],
-      repo: 'https://github.com/LostSleepy/pagina-web-cv',
-      live: null,
+      id: 'lostleepy-personal',
+      name: 'LostSleepy — Página personal',
+      banner: 'https://lostsleepy.github.io/',
+      desc: 'Página personal publicada en GitHub Pages, con una wiki fan-made de Jujutsu Kaisen (obra de Gege Akutami): personajes, técnicas malditas y cronología del mundo.',
+      tech: ['HTML', 'CSS', 'GitHub Pages'],
+      repo: 'https://github.com/LostSleepy/LostSleepy.github.io',
+      live: 'https://lostsleepy.github.io/',
       badge: null,
     },
   ],
